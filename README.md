@@ -1,4 +1,4 @@
-# GenAI Hands-On — AI Customer Service Chatbot
+# AI Customer Service Chatbot
 
 An AI-powered customer service chatbot for a Swiss plumbing and handyman company. Customers describe their problem in natural language; the system identifies the right service, validates their address, finds an available technician, schedules the appointment in Odoo, generates a PDF confirmation, and sends it by email — all through a guided conversation.
 
