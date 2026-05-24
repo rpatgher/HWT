@@ -1,0 +1,311 @@
+services:
+  db-business:
+    image: ankane/pgvector:latest
+    container_name: db-business
+    restart: always
+    environment:
+      POSTGRES_DB: generativeai-hands-business
+      POSTGRES_USER: mambauser
+      POSTGRES_PASSWORD: mambapass
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata-business:/var/lib/postgresql/data
+      - ./db/initBusiness.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - ai-network
+  
+  db-chat:
+    image: ankane/pgvector:latest
+    container_name: db-chat
+    restart: always
+    environment:
+      POSTGRES_DB: generativeai-hands-chat
+      POSTGRES_USER: mambauser
+      POSTGRES_PASSWORD: mambapass
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata-chat:/var/lib/postgresql/data
+      - ./db/initChat.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - ai-network
+
+  orchestrator:
+    build:
+      context: ./orchestrator
+    container_name: orchestrator
+    ports:
+      - "3000:3000"
+    environment:
+      FRONTEND_URL: http://localhost:5173
+      DATABASE_HOST: db-chat
+      DATABASE_PORT: 5432
+      DATABASE_USER: mambauser
+      DATABASE_PASSWORD: mambapass
+      DATABASE_NAME: generativeai-hands-chat
+      JWT_SECRET: supermambasecretkey
+      JWT_EXPIRATION: 3600s
+      OPENAI_API_KEY: 
+    depends_on:
+      - qualified-employees-tool
+      - db-chat
+    volumes:
+      - ./orchestrator:/app
+      - /app/node_modules
+    command: npm run dev
+    networks:
+      - ai-network
+
+  generate-pdf-tool:
+    build:
+      context: ./tools/generatePDF
+    container_name: generate-pdf-tool
+    ports:
+      - "3006:3006"
+    environment:
+      PORT: 3006
+    networks:
+      - ai-network
+    command: npm run dev
+    volumes:
+      - ./tools/generatePDF:/app
+      - /app/node_modules
+
+  get-service-order-tool:
+    build:
+      context: ./tools/getServiceOrder
+    container_name: get-service-order-tool
+    ports:
+      - "3010:3010"
+    environment:
+      PORT: 3010
+      DB_HOST: db-business
+      DB_PORT: 5432
+      DB_USER: mambauser
+      DB_PASSWORD: mambapass
+      DB_NAME: generativeai-hands-business
+    depends_on:
+      - db-business
+    networks:
+      - ai-network
+    command: npm run dev
+    volumes:
+      - ./tools/getServiceOrder:/app
+      - /app/node_modules
+
+  create-service-order-tool:
+    build:
+      context: ./tools/createServiceOrder
+    container_name: create-service-order-tool
+    ports:
+      - "3007:3007"
+    environment:
+      PORT: 3007
+      DB_HOST: db-business
+      DB_PORT: 5432
+      DB_USER: mambauser
+      DB_PASSWORD: mambapass
+      DB_NAME: generativeai-hands-business
+    depends_on:
+      - db-business
+    networks:
+      - ai-network
+    command: npm run dev
+    volumes:
+      - ./tools/createServiceOrder:/app
+      - /app/node_modules
+  
+  update-service-order-tool:
+    build:
+      context: ./tools/updateServiceOrder
+    container_name: update-service-order-tool
+    ports:
+      - "3008:3008"
+    environment:
+      PORT: 3008
+      DB_HOST: db-business
+      DB_PORT: 5432
+      DB_USER: mambauser
+      DB_PASSWORD: mambapass
+      DB_NAME: generativeai-hands-business
+    depends_on:
+      - db-business
+    networks:
+      - ai-network
+    command: npm run dev
+    volumes:
+      - ./tools/updateServiceOrder:/app
+      - /app/node_modules
+  
+  validate-address-tool:
+    build:
+      context: ./tools/validateAddress
+    container_name: validate-address-tool
+    ports:
+      - "3009:3009"
+    environment:
+      PORT: 3009
+      ORS_API_KEY: 
+    depends_on:
+      - db-business
+    networks:
+      - ai-network
+    command: npm run dev
+    volumes:
+      - ./tools/validateAddress:/app
+      - /app/node_modules
+
+  get-services-tool:
+    build:
+      context: ./tools/getServices
+    container_name: get-services-tool
+    ports:
+      - "3005:3005"
+    environment:
+      PORT: 3005
+      DB_HOST: db-business
+      DB_PORT: 5432
+      DB_USER: mambauser
+      DB_PASSWORD: mambapass
+      DB_NAME: generativeai-hands-business
+    depends_on:
+      - db-business
+    networks:
+      - ai-network
+    command: npm run dev
+    volumes:
+      - ./tools/getServices:/app
+      - /app/node_modules
+
+  send-email-tool:
+    build:
+      context: ./tools/sendEmail
+    container_name: send-email-tool
+    ports:
+      - "3012:3012"
+    environment:
+      PORT: 3012
+      EMAIL_HOST: sandbox.smtp.mailtrap.io
+      EMAIL_PORT: 2525
+      EMAIL_USER: 04870b2d205a5c
+      EMAIL_PASSWORD: b9c277f5c5b98d
+    networks:
+      - ai-network
+    command: npm run dev
+    volumes:
+      - ./tools/sendEmail:/app
+      - /app/node_modules
+      
+  determine-problem-details-tool:
+    build:
+      context: ./tools/determineProblemDetails
+    container_name: determine-problem-details-tool
+    ports:
+      - "3004:3004"
+    environment:
+      PORT: 3004
+      OPENAI_API_KEY: 
+    networks:
+      - ai-network
+    command: npm run dev
+    volumes:
+      - ./tools/determineProblemDetails:/app
+      - /app/node_modules
+      
+  junior-employees-tool:
+    build:
+      context: ./tools/juniorEmployees
+    container_name: junior-employees-tool
+    ports:
+      - "3011:3011"
+    environment:
+      PORT: 3011
+      DB_HOST: db-business
+      DB_PORT: 5432
+      DB_USER: mambauser
+      DB_PASSWORD: mambapass
+      DB_NAME: generativeai-hands-business
+    networks:
+      - ai-network
+    command: npm run dev
+    volumes:
+      - ./tools/juniorEmployees:/app
+      - /app/node_modules
+
+  qualified-employees-tool:
+    build:
+      context: ./tools/qualifiedEmployees
+    container_name: qualified-employees-tool
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      DB_HOST: db-business
+      DB_PORT: 5432
+      DB_USER: mambauser
+      DB_PASSWORD: mambapass
+      DB_NAME: generativeai-hands-business
+    networks:
+      - ai-network
+    command: npm run dev
+    volumes:
+      - ./tools/qualifiedEmployees:/app
+      - /app/node_modules
+  
+  read-calendar-tool:
+    build:
+      context: ./tools/readCalendar
+    container_name: read-calendar-tool
+    ports:
+      - "3002:3002"
+    environment:
+      ODOO_API_KEY: 
+      ODOO_API_BASE: https://edu-ost-genai-course-hs25-g7.odoo.com
+      ODOO_DATABASE_NAME: edu-ost-genai-course-hs25-g7
+      ODOO_USERNAME: remy.patgher@ost.ch
+
+    volumes:
+      - ./tools/readCalendar/app:/app/app
+    networks:
+      - ai-network
+
+  
+  create-event-tool:
+    build:
+      context: ./tools/createEvent
+    container_name: create-event-tool
+    ports:
+      - "3003:3003"
+    environment:
+      ODOO_API_KEY: 
+      ODOO_API_BASE: https://edu-ost-genai-course-hs25-g7.odoo.com
+      ODOO_DATABASE_NAME: edu-ost-genai-course-hs25-g7
+      ODOO_USERNAME: remy.patgher@ost.ch
+    volumes:
+      - ./tools/createEvent/app:/app/app
+    networks:
+      - ai-network
+      
+  client:
+    build:
+      context: ./client
+    environment:
+      NODE_ENV: production
+      VITE_API_URL: http://localhost:3000
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+    command: npm run dev
+    networks:
+      - ai-network
+
+networks:
+  ai-network:
+    driver: bridge
+
+volumes:
+  pgdata-business:
+  pgdata-chat:

@@ -1,0 +1,36 @@
+.container{
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    position: relative;
+    max-height: 100px;;
+}
+
+.input{
+    width: 90%;
+    margin: 20px auto;
+    padding: 10px 15px;
+    border-radius: 20px;
+    font-size: 16px;
+    font-style: normal;
+    border: none;
+    background-color: #D9D9D9;
+}
+
+.textarea {
+    width: 90%;
+    margin: 20px auto;
+    padding: 10px 15px;
+    resize: none;
+    overflow-y: hidden;
+    white-space: pre-wrap;    
+    overflow-wrap: break-word;
+    word-wrap: break-word; 
+    word-break: break-word;
+    padding-right: 45px;
+}
+
+.input:disabled{
+    cursor: not-allowed;
+    opacity: 0.8;
+}

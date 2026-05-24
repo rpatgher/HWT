@@ -1,0 +1,226 @@
+/* Base */
+.mainContainer {
+  width: 100%;
+  height: 100vh;
+  /* background: #f4f6f8; */
+  display: flex;
+  flex-direction: column;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+/* Layout */
+.chatContainer {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.chatList{
+  display: flex;
+  flex-direction: column;
+  padding: 0 20px;
+  gap: 5px;
+}
+
+.chatItem{
+  all: unset;
+  padding: 8px 12px;
+  border-radius: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.chatItem:hover{
+  cursor: pointer;
+  background-color: #e0e7ff;
+}
+
+.newChat {
+  margin-bottom: 10px;
+}
+
+.chatArea {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.chatWrapper {
+  width: 100%;
+  max-width: 1000px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Messages */
+.chatMessageContainer {
+  flex: 1;
+  padding: 28px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.messageBubble {
+  padding: 16px 20px;
+  border-radius: 14px;
+  max-width: 70%;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.userMessage {
+  align-self: flex-end;
+  background: #eaf6fc;
+  color: #007bb3;
+}
+
+.assistantMessage {
+  background: #f2f3f5;
+  color: #333;
+}
+
+/* Status */
+.statusIndicator {
+  font-size: 0.75rem;
+  color: #6b7280;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Appointment card */
+.appointmentCard {
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  max-width: 550px;
+}
+
+.cardHeader {
+  margin-bottom: 16px;
+}
+
+.cardHeader h4 {
+  margin: 6px 0 0;
+  font-size: 1.05rem;
+  color: #111827;
+}
+
+.cardTag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #0369a1;
+  letter-spacing: 0.06em;
+}
+
+.cardTagSuccess {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #047857;
+  letter-spacing: 0.06em;
+}
+
+/* Grid */
+.appointmentGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.appointmentGrid span {
+  font-size: 0.7rem;
+  color: #6b7280;
+  text-transform: uppercase;
+}
+
+.appointmentGrid strong {
+  font-size: 0.9rem;
+  color: #111827;
+}
+
+/* Actions */
+.appointmentActions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.primaryBtn {
+  background: #007bb3;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.ghostBtn {
+  background: transparent;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+/* Sidebar */
+.slideMenu {
+  width: 0;
+  background: white;
+  overflow: hidden;
+  transition: width 0.4s ease;
+}
+
+.slideMenu.active {
+  width: 240px;
+}
+
+.sidebarTitle {
+  padding: 20px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+/* Empty */
+.helloMessage {
+  margin: auto;
+  text-align: center;
+  color: #374151;
+}
+
+.helloMessage p {
+  color: #6b7280;
+  margin-top: 8px;
+}
+
+/* PDF */
+.pdfIframe {
+  width: 100%;
+  height: 460px;
+  border: none;
+  border-radius: 10px;
+  margin-top: 16px;
+}
+
+.sendButton, .disabledButton{
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+.disabledButton:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
